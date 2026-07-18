@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "evidence-relay"
+version = "0.1.0"
+description = "Transparent cloud-evidence mapping to NIST CSF 2.0 outcomes."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Aniruddha" }]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.11", "pytest>=8.3", "ruff>=0.6"]
+
+[project.scripts]
+evidence-relay = "evidence_relay:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
